@@ -167,3 +167,16 @@
 .reveal .c-sky { background: var(--c-sky); }
 .reveal .c-mint { background: var(--c-mint); }
 .reveal .c-pink { background: var(--c-pink); }
+
+/* Values slide: Suno's word struck through, the replacement above it. */
+.reveal .gm-was { font-size: 0.8em; color: var(--ink-muted); text-decoration: line-through; margin: 0; }
+.reveal .gm-value { font-size: 1.9em; line-height: 1.1; margin: 0.05em 0 0.35em; }
+
+/* Ghost slide: a piano-roll lane where each ghost note is clicked into place. */
+.reveal .gm-roll svg { height: auto; }
+.reveal .gm-legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; font-size: 0.48em; }
+.reveal .gm-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.reveal .gm-sw { display: inline-block; width: 26px; height: 10px; }
+.reveal .gm-sw--placed { background: var(--ink); }
+.reveal .gm-sw--ghost { border: 2px dashed var(--ink); height: 8px; width: 24px; }
+.reveal .gm-sw--played { background: var(--ink); opacity: 0.28; }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research viewer</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1c1a; --muted:#6b6760; --line:#e3e0d9; --accent:#2f5d8a; --code:#f1eee8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161513; --ink:#ecebe6; --muted:#9a968e; --line:#33312d; --accent:#8bb4e0; --code:#22211e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, system-ui, sans-serif; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:16px; flex-wrap:wrap; }
+  nav a { color:var(--muted); text-decoration:none; font-weight:500; }
+  nav a.on { color:var(--ink); border-bottom:2px solid var(--accent); }
+  main { max-width:900px; margin:0 auto; padding:24px 16px 80px; }
+  a { color:var(--accent); }
+  h1, h2, h3 { line-height:1.25; } h2 { margin-top:2em; border-bottom:1px solid var(--line); padding-bottom:.2em; }
+  table { border-collapse:collapse; width:100%; font-size:14px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--code); }
+  code { background:var(--code); padding:1px 4px; border-radius:3px; font-size:.9em; }
+  blockquote { margin:0; padding-left:1em; border-left:3px solid var(--line); color:var(--muted); }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="doc">Loading…</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+  const pages = { "landscape.md": "Landscape", "agentic-composer.md": "Agentic Composer notes", "business-model.md": "Business model", "suno-bad-future.md": "Suno and the Bad Future" };
+  const nav = document.getElementById("nav"), doc = document.getElementById("doc");
+  async function show() {
+    const file = location.hash.slice(1) || "landscape.md";
+    nav.innerHTML = Object.entries(pages).map(([f, t]) =>
+      `<a href="#${f}" class="${f === file ? "on" : ""}">${t}</a>`).join("");
+    const res = await fetch(file);
+    doc.innerHTML = res.ok ? marked.parse(await res.text()) : `Couldn't load ${file}`;
+    doc.querySelectorAll("a[href]").forEach(a => {
+      const h = a.getAttribute("href");
+      if (pages[h]) a.setAttribute("href", "#" + h);          // in-viewer links
+      else if (/^https?:/.test(h)) a.target = "_blank";       // external links in new tab
+    });
+    document.title = pages[file] || file;
+    scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

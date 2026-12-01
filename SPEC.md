@@ -124,12 +124,13 @@ There is one session directory per Live set, stored at `<set folder>/.george-mar
   settings.json        feature-group toggles, tier overrides
   taste.md             per-project taste (merged over ~/.george-martin/taste.md)
   feedback.jsonl       append-only FeedbackEvent stream
-  provenance.jsonl     append-only ProvenanceEntry stream (§10.3)
+  provenance.jsonl     append-only, hash-chained ProvenanceEntry and ImportEntry stream (§10.3, §10.6)
+  imports/             C2PA manifests read from imported audio (§10.7)
   versions/<id>.json   Version records
   snapshots/<hash>.json  content-addressed ClipSnapshot / DeviceSnapshot
   proposals/<id>.json  every Proposal and its final state
   refs/<uuid>.json     large payloads sent by reference (§4.3)
-  exports/             credits sheets, Strudel files
+  exports/             credits sheets, Strudel files, signed attestations
   logs/core.log
 ```
 
@@ -147,7 +148,8 @@ There is one session directory per Live set, stored at `<set folder>/.george-mar
 ```json
 {"groups": {"engineering": true, "arranging": false, "producing": true},
  "features": {"tune": false},
- "tiers": {"default_by_kind": {"transformation": 0, "variation": 1, "mix": 2, "arrangement": 2, "critique": 2}}}
+ "tiers": {"default_by_kind": {"transformation": 0, "variation": 1, "mix": 2, "arrangement": 2, "critique": 2}},
+ "imports": {"ai_generated": "flag"}}
 ```
 
 ---
@@ -197,10 +199,11 @@ The fallback is documented but not built in v0. If UDP size limits cause problem
 
 ## 5. Data model
 
-All times are **floats in beats**, relative to the clip start, which matches Live's note API. Pitch and velocity are MIDI integers. The canonical JSON Schemas are below; the build copies them to `protocol/schemas/`. There are ten types:
+All times are **floats in beats**, relative to the clip start, which matches Live's note API. Pitch and velocity are MIDI integers. The canonical JSON Schemas are below; the build copies them to `protocol/schemas/`. There are twelve types:
 
 - The seven from v0: `Note`, `ClipRef`, `ClipSnapshot`, `Proposal`, `Op`, `Version` and `FeedbackEvent`.
 - Three new ones: `DeviceRef`, `DeviceSnapshot` and `ProvenanceEntry`.
+- Two for signing and imported audio (§10.6–10.7, Proposed): `ContentOrigin` and `ImportEntry`.
 
 <!-- schemas -->
 ```json
@@ -273,7 +276,8 @@ All times are **floats in beats**, relative to the clip start, which matches Liv
                      "warp_markers": {"type": "array", "items": {"type": "object",
                                       "properties": {"beat": {"type": "number"}, "sample_time": {"type": "number"}}}},
                      "take_lane":    {"type": "integer"},
-                     "gain_db":      {"type": "number"}}},
+                     "gain_db":      {"type": "number"},
+                     "origin":       {"$ref": "#/$defs/ContentOrigin"}}},
         "hash":   {"type": "string", "pattern": "^[0-9a-f]{16}$"}
       }
     },
@@ -384,7 +388,34 @@ All times are **floats in beats**, relative to the clip start, which matches Liv
         "diff":         {"type": "object", "description": "note diff and/or param diff, see 10.3"},
         "human_source": {"type": "array", "items": {"type": "string", "description": "snapshot hashes of the human material it was derived from"}},
         "model":        {"type": ["string", "null"]},
+        "prev":         {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the previous line in provenance.jsonl (10.6); absent on the first line"},
         "ts":           {"type": "integer"}
+      }
+    },
+    "ContentOrigin": {
+      "type": "object", "additionalProperties": false,
+      "description": "What the C2PA reader found in an imported audio file (10.7)",
+      "required": ["status"],
+      "properties": {
+        "status":          {"enum": ["none", "valid", "invalid", "unreadable"]},
+        "ai_generated":    {"type": "boolean", "description": "true if any assertion declares trainedAlgorithmicMedia or compositeWithTrainedAlgorithmicMedia"},
+        "claim_generator": {"type": "string", "description": "the tool that signed the manifest, e.g. Suno"},
+        "issuer":          {"type": "string", "description": "the signing certificate's subject organisation"},
+        "trusted":         {"type": "boolean", "description": "the signer chains to the C2PA trust list"},
+        "manifest_ref":    {"type": "string", "description": "file ref to the stored manifest JSON inside the session directory"}
+      }
+    },
+    "ImportEntry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entry", "clip", "file_sha256", "origin", "ts"],
+      "properties": {
+        "entry":       {"const": "import"},
+        "clip":        {"$ref": "#/$defs/ClipRef"},
+        "file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "origin":      {"$ref": "#/$defs/ContentOrigin"},
+        "decision":    {"enum": ["allowed", "flagged", "blocked"], "description": "what the import policy did (10.7)"},
+        "prev":        {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "ts":          {"type": "integer"}
       }
     }
   }
@@ -451,6 +482,16 @@ All times are **floats in beats**, relative to the clip start, which matches Liv
  "human_source": ["a41c09e2b7d35f10"], "model": null, "ts": 1796083900000}
 ```
 
+<!-- example: ImportEntry -->
+```json
+{"entry": "import", "clip": {"track_name": "Pad", "track_index": 5, "view": "arrangement", "start_beat": 64, "clip_name": "pad_stem.wav"},
+ "file_sha256": "9b1f0c2d3e4a5b6c7d8e9f00112233445566778899aabbccddeeff0011223344",
+ "origin": {"status": "valid", "ai_generated": true, "claim_generator": "Suno", "issuer": "Suno, Inc.", "trusted": true,
+            "manifest_ref": "imports/9b1f0c2d3e4a5b6c.c2pa.json"},
+ "decision": "flagged",
+ "prev": "4c6e8a0b2d4f6a8c0e2a4c6e8a0b2d4f6a8c0e2a4c6e8a0b2d4f6a8c0e2a4c6e", "ts": 1796084000000}
+```
+
 ---
 
 ## 6. Message catalogue
@@ -495,6 +536,7 @@ Every address lives under `/daw/`. Each payload below is the envelope's `body`. 
 | `invalid_payload` | Schema validation failed (the message lists JSON pointer paths) |
 | `unknown_context` / `unknown_proposal` / `unknown_version` | An id the core doesn't recognise |
 | `feature_disabled` | The request needs a toggled-off group or feature; `hint` names it |
+| `ai_material` **new** | `imports.ai_generated` is `strict` and the proposal targets or derives from a clip whose Content Credentials say it's AI-generated (§10.7) |
 | `generative_request` | The request asks for new parts (e.g. "add a bassline"). It is refused under the authorship rule, and `hint` points to the generative product |
 | `stale` | The clip or device changed since `parent_version` |
 | `not_ghosted` | Accept or reject arrived for a proposal not in the `ghosted` state |
@@ -742,7 +784,7 @@ Every commit appends a `ProvenanceEntry`. Its `diff` is:
 
 `gm credits [--track]` writes `exports/credits.md` and `credits.json`. For each track they list:
 
-- **Performance:** always human. This line is derived from the guard: no agent-authored notes exist.
+- **Performance:** human. This line is derived from the guard: no agent-authored notes exist. Imported audio that carries AI Content Credentials is listed as an exception (§10.7), e.g. *Performance: human, except "Pad" (Suno, per its C2PA credentials)*.
 - **Groups used:** each group that was used on the track, with the count of changes and the features involved, e.g. *Engineering (assisted): 12 changes — humanise, EQ, amp; Arranging: off; Producing: 3 critiques accepted*.
 - **Human-only:** every role the human did alone.
 
@@ -755,6 +797,76 @@ Every commit appends a `ProvenanceEntry`. Its `diff` is:
 - Velocity maps to `.velocity(v/127)`.
 
 Audio clips export as a comment that lists the file and warp markers.
+
+### 10.6 Signing and attestation [Proposed]
+
+**What it's for.** The credits sheet is only as believable as the log behind it. Signing makes the log tamper-evident and lets a third party (a label, a distributor, an exam board, a bandmate) check it without trusting the user's word. Each layer below works without the ones after it.
+
+| Layer | What it proves | What it costs | Milestone |
+|---|---|---|---|
+| **1. Hash chain** | Nobody edited or deleted a line after it was written (unless they rewrote the whole chain) | Nothing: local, no key | M4 |
+| **2. Device signature** | The chain head and the export were signed by the same install every time | A local Ed25519 key | M4 |
+| **3. Timestamp** | The chain head existed at a given time, so the log wasn't fabricated later | RFC 3161 TSA or OpenTimestamps; free or near-free | M4 |
+| **4. Hosted countersignature** | An independent party saw the chain head at that time, and (on the hosted tier) served every model call in it and checked each output against the authorship guard server-side | The hosted tier ([research/business-model.md](research/business-model.md)) | Later |
+| **5. C2PA export** | The rendered file carries the credits and its ingredients in a standard any C2PA reader can check | A signing certificate; "trusted" status needs one on the C2PA trust list | Later |
+
+**Hash chain.** Every line appended to `provenance.jsonl` carries `prev`: the SHA-256 of the previous line's exact bytes (the first line has no `prev`). `gm verify` walks the chain and reports the first break. The chain head is the SHA-256 of the last line.
+
+**Device key.** `gm keys init` creates an Ed25519 key pair in the OS keychain **[Verify]** (macOS Keychain via `keyring`), never in the session directory. `gm credits --sign` writes `exports/attestation.json`:
+
+```
+{ "chain_head": "<sha256>", "entries": 214, "set": "<set name>",
+  "credits_sha256": "<sha256 of credits.json>", "core_version": "0.4.0",
+  "pubkey": "<ed25519 base64>", "sig": "<ed25519 base64>",
+  "timestamp": { "kind": "rfc3161" | "ots", "token": "<base64>" } }
+```
+
+**Hosted countersignature (layer 4).** When the hosted tier is used, the service keeps a log of the model calls it served (request hash, `propose` output hash, guard verdict) for each install. On `gm credits --attest`, it checks that every `model`-bearing provenance entry matches a call it served and that the guard passed, then countersigns the attestation. This is the only layer that says anything about the model's side that the user can't fake locally. It still says nothing about the human's side.
+
+**C2PA export (layer 5).** `gm export --c2pa <file>` adds a manifest to a rendered mixdown **[Verify]** that `c2pa-python` can sign WAV and MP3:
+
+- `c2pa.actions`: `c2pa.edited` entries summarising the provenance log by group.
+- **Ingredients:** the recorded takes the export was built from, plus every imported file that had its own manifest (§10.7). That keeps a Suno stem's "AI-generated" label attached to the finished track instead of laundering it.
+- A custom assertion `org.george-martin.credits` holding `credits.json` and the chain head.
+- Signed with the device key (verifiers will show an unknown signer) or, on the hosted tier, the service's certificate.
+
+**What signing can't prove** (this goes on the website, plainly):
+
+- It proves what George Martin did, and what it didn't do. It **doesn't prove a human played anything.** Someone can record a Suno stem through an amp, or play back MIDI from another tool, and the log will call it human material.
+- A whole chain can be rewritten from scratch. Timestamps and the hosted countersignature make that detectable only from the point they were taken.
+- The honest claim is: *"This record shows every change the assistant made, and that it never wrote a part."*
+
+### 10.7 Reading Content Credentials on imported audio [Proposed, M5]
+
+Suno attaches C2PA Content Credentials to downloaded songs, marking them as AI-generated, and other generators and platforms are adopting the same standard. George Martin reads them so the credits sheet can stay honest about material the user didn't play.
+
+**When.** The first time the core snapshots an audio clip whose file hash it hasn't seen, and on `gm import <file>`.
+
+**How.**
+
+1. Read the file with the C2PA SDK (`c2pa-python`, the bindings for `c2pa-rs`). **[Verify]** which audio formats the reader supports (WAV and MP3 are expected; FLAC and AIFF may not be).
+2. Map the result to `ContentOrigin`:
+   - `status`: `none` (no manifest), `valid`, `invalid` (manifest present but the signature or hash fails, for example after editing), or `unreadable` (format not supported).
+   - `ai_generated`: true if any `c2pa.actions` entry has a `digitalSourceType` of `trainedAlgorithmicMedia` or `compositeWithTrainedAlgorithmicMedia` (IPTC terms).
+   - `claim_generator`, `issuer`, and `trusted` (the signer chains to the C2PA trust list).
+3. Store the manifest JSON in `imports/`, set `ClipSnapshot.audio.origin`, and append an `ImportEntry` to the chain.
+
+**Policy** (`settings.json`, `imports.ai_generated`):
+
+| Value | Behaviour |
+|---|---|
+| `flag` (default) | Record it, mark the clip on the credits sheet, and carry it as a C2PA ingredient on export |
+| `strict` | As `flag`, and also refuse any proposal that targets the clip or uses it as `human_source`, with error `ai_material`. For coursework and "every note is mine" releases |
+| `ignore` | Record the `ImportEntry` only |
+
+`status: invalid` is always flagged, whatever the policy, because it usually means someone edited a credentialed file.
+
+**Limits.**
+
+- It catches honest imports, not deception. Re-encoding, re-exporting or bouncing a file through another tool usually strips the manifest, and then the clip reads as `none`.
+- Live's own consolidate, freeze and render create new files. The core follows a clip's origin through these by clip identity (D2), not by file, **[Verify]** that this holds for consolidate.
+- Suno has announced an inaudible watermark that survives stripping, but there is no public detector, so George Martin doesn't check for it. Revisit if one is published.
+- Wording on the site: *"flags AI material it can detect"*, never *"guarantees there is none"*.
 
 ---
 
@@ -770,6 +882,7 @@ Audio clips export as a comment that lists the file and warp markers.
 | I6 | Ghosts are cleaned up on discard, on session close and on core restart (found by their `⟡` prefix) | `live/ghosts.py` sweep | An integration test that kills the core mid-ghost and restarts it |
 | I7 **new** | No proposal carries agent-authored new parts: every `add_notes` op passes the authorship guard | `engines/validate.py` (§9.5) | A guard test suite that includes "add a bassline" prompts |
 | I8 **new** | Every commit appends exactly one `ProvenanceEntry` | `proposals.commit()` | A unit test |
+| I9 **new** | `provenance.jsonl` is append-only and every line after the first carries the hash of the line before | `provenance/log.py`: the only writer, opened in append mode | `gm verify` on a fuzzed log: any edited, removed or reordered line is reported |
 
 ---
 
@@ -790,6 +903,8 @@ Audio clips export as a comment that lists the file and warp markers.
 | D7 | Transport | OSC + JSON + file refs. A WebSocket fallback is documented and not built | Decided |
 | D8 | Ghost writer | The core writes AbletonOSC ghosts, not adapters | Proposed |
 | D9 | Protocol version | `v: 1`, which adds `/daw/command`, `/daw/undo`, the `failed` state, the `mix` kind and the device ops | Proposed |
+| D10 | Signing | Layered: hash chain, device key and timestamp in M4; hosted countersignature and C2PA export later (§10.6). Never claim it proves human performance | Proposed |
+| D11 | Imported AI audio | Read C2PA Content Credentials on import, default policy `flag`, with `strict` for coursework (§10.7) | Proposed |
 
 ---
 
@@ -800,6 +915,8 @@ Audio clips export as a comment that lists the file and warp markers.
 - Model context contains only symbolic data: notes, parameter values and analysis numbers. Raw audio is never uploaded.
 - The API key is held by the SDK's credential chain and never written to the session directory or logs. Logs redact `Authorization` headers.
 - `taste.md` and `feedback.jsonl` stay local. Their contents go out only as part of model calls.
+- The signing key lives in the OS keychain, never in the session directory (§10.6). The hosted countersignature sends only hashes (chain head, credits hash, model-call hashes), never the log itself.
+- Imported audio is read locally by the C2PA SDK. Nothing about it leaves the machine.
 
 ---
 
@@ -872,15 +989,15 @@ The M4L MIDI Tool (§8.3) works against the same core with no core changes beyon
 
 ### M4 · Taste and credits
 
-The global and project `taste.md` are read into every call, the miner proposes taste lines, tier-0 groove comes from the user's own takes, and the full credits sheet and Strudel export are built. **Acceptance:** after 20 or more feedback events, at least one useful taste line is proposed, and the credits sheet matches the provenance log.
+The global and project `taste.md` are read into every call, the miner proposes taste lines, tier-0 groove comes from the user's own takes, and the full credits sheet and Strudel export are built, and signing layers 1–3 (§10.6) ship with `gm verify`. **Acceptance:** after 20 or more feedback events, at least one useful taste line is proposed, the credits sheet matches the provenance log, and `gm verify` catches any edited line.
 
 ### M5 · Recording and audio fixes (Engineering)
 
 - Commands: arm, punch in and out at cue points, and loop record.
 - Audio ops: `comp` (take lanes **[Verify]** that the Live 12 take-lane API is reachable), `quantise_audio` (warp markers) and `tune` (pitch via warp or clip transpose).
-- `ClipSnapshot.audio` becomes populated.
+- `ClipSnapshot.audio` becomes populated, including `origin` from the C2PA reader (§10.7).
 
-**Acceptance:** "punch me in at verse 2" arms and punches correctly, and comping three takes by bar works with A/B.
+**Acceptance:** "punch me in at verse 2" arms and punches correctly, comping three takes by bar works with A/B, and a downloaded Suno file dropped into the set appears on the credits sheet as AI-generated.
 
 ### M6 · Ears
 
@@ -895,7 +1012,8 @@ The M4L analyser (§8.5) and `critique` with `reference_compare` against a user-
 - A local tier-1 model.
 - Multi-user sessions, and syncing over the network.
 - DAWs other than Ableton. The adapter protocol is DAW-neutral on purpose.
-- Labelling or metadata standards for distribution (e.g. embedding the credits sheet in file metadata or C2PA). Worth revisiting once the credits sheet exists.
+- Distributor-specific labelling formats (DDEX AI disclosure fields and similar). C2PA reading and export are now in §10.6–10.7.
+- Detecting AI audio without credentials (classifiers, watermark detection). Unreliable, and it would make George Martin a judge of other people's music.
 
 ### Open questions
 
@@ -903,3 +1021,5 @@ The M4L analyser (§8.5) and `critique` with `reference_compare` against a user-
 2. The variation limits in §9.5 (pitch classes and rhythms from the source, ±50% note count): are they the right line between "reworking your part" and "writing a new part"?
 3. Should the credits sheet be shown inside Live (M4L Panel) or only exported?
 4. The tier-1 model: Opus 5.5 fast vs Haiku 5.5, to be decided after the M1 measurement.
+5. Who signs C2PA exports on the hosted tier, and can George Martin (or a partner) get a certificate on the C2PA trust list?
+6. Should `strict` import policy be the default when Arranging and Producing are both off (the "coursework" setup)?

@@ -1,6 +1,6 @@
 # Interview guide
 
-A 30–40 minute semi-structured interview. It follows the **Mom Test** approach: ask about **past behaviour and specifics**, not opinions about the future. "Tell me about the last time…" beats "Would you use…?". Show the concept only in Part 4, after you've heard their real workflow.
+A 35–45 minute semi-structured interview. It follows the **Mom Test** approach: ask about **past behaviour and specifics**, not opinions about the future. "Tell me about the last time…" beats "Would you use…?". Show the concept only in Part 4, after you've heard their real workflow.
 
 ## Hypotheses we're testing
 
@@ -13,7 +13,12 @@ A 30–40 minute semi-structured interview. It follows the **Mom Test** approach
 | H5 | A **credits sheet** answers a real worry about being labelled AI music | Nobody has been asked, or worried, about AI labelling |
 | H6 | Typing or speaking requests is acceptable inside Live | "I don't want to talk to my DAW" comes up more than once |
 | H7 | Users understand **feature groups** (Engineering / Arranging / Producing) | They sort the cards differently, or don't care |
-| H8 | The name "George Martin" helps | It confuses people or offends them (borrowing a legend) |
+| H8 | The name "George Martin" helps | It confuses people or offends them (borrowing a legend). Note the irony: the real George Martin *did* write parts (the "Eleanor Rigby" strings) |
+| H9 | Users want to **learn** the engineering moves, not just get the result | They skip explanations and never use "show me" |
+| H10 | Users want an assistant that **pushes back** ("re-record this") | They find disagreement annoying, or turn critiques off |
+| H11 | A signed credits sheet still **means something** to listeners as trust in recordings falls | Listeners say they'd only believe a live performance |
+
+H9–H11 come from Adam Neely's critique of Suno (deskilling, the flattering co-creator, the breakdown of trust in recordings). See [../suno-bad-future.md](../suno-bad-future.md).
 
 ## Before the interview
 - Start a fresh chat for each persona and paste the persona prompt. Don't let one persona's interview leak into the next.
@@ -24,29 +29,35 @@ A 30–40 minute semi-structured interview. It follows the **Mom Test** approach
 1. Tell me about yourself and how music fits into your week.
 2. What are you working on at the moment?
 
-## Part 2: Their last session (10 min)
+## Part 2: Their last session (11 min)
 3. Walk me through the last time you sat down to work on a track, from opening the laptop to closing it.
 4. Where did the time go? What took longer than it should have?
 5. What was the moment you felt most stuck? What did you do about it?
 6. When did you last finish something? What got it over the line?
 7. Have you ever paid someone (a mixer, a teacher, a producer) to help? What did you pay, and how did it go?
+8. When did someone last tell you a take wasn't good enough? How did that go? *(H10)*
 
-## Part 3: Tools and AI, from experience (8 min)
-8. What tools or plugins have you added in the last year? Why those?
-9. Have you used any AI tool for music? What happened? (Ask for specifics: which tool, and for what.)
-10. Has anyone ever asked you whether your music is AI, or questioned that you made it? Tell me about that.
-11. Where would you draw the line between "a tool helped me" and "a computer made it"? Can you give me an example from either side?
+## Part 3: Tools and AI, from experience (10 min)
+9. What tools or plugins have you added in the last year? Why those?
+10. Have you used any AI tool for music? What happened? (Ask for specifics: which tool, and for what.)
+11. Has anyone ever asked you whether your music is AI, or questioned that you made it? Tell me about that.
+12. Where would you draw the line between "a tool helped me" and "a computer made it"? Can you give me an example from either side?
+13. Has a tool ever made you worse at something you used to do yourself? *(H9)*
+14. When you post your music-making online, what do you cut out, and why? *(H11)*
 
-## Part 4: Concept reaction (10 min)
+## Part 4: Concept reaction (12 min)
 Read this out loud, without adding any selling:
 
 > "George Martin is an assistant inside Ableton that acts like a recording engineer. You ask in plain words ('it's muddy', 'tighten this take', 'crunchier amp') and it puts a suggested version next to yours. You flip between the two, keep the bits you like, and throw away the rest. It never writes new parts. It only works on what you played. Every change it makes is logged, so you can show exactly what was yours."
 
-12. What's your first reaction? *(Wait. Don't fill the silence.)*
-13. Think about your last session. Where, if anywhere, would you have used it?
-14. What would make you not trust it?
-15. "It never writes new parts": how do you feel about that limit?
-16. If you could see a credits sheet for each track ("Performance: you. Engineering: assisted, 12 changes"), who, if anyone, would you show it to?
+15. What's your first reaction? *(Wait. Don't fill the silence.)*
+16. Think about your last session. Where, if anywhere, would you have used it?
+17. What would make you not trust it?
+18. "It never writes new parts": how do you feel about that limit?
+19. If you could see a credits sheet for each track ("Performance: you. Engineering: assisted, 12 changes"), who, if anyone, would you show it to?
+20. When it suggests a fix, would you rather it made the change, or showed you how to make it yourself? Why? *(H9)*
+21. If it thought a take couldn't be fixed and you should re-record, would you want it to say so? *(H10)*
+22. If someone showed you a credits sheet for a track you liked, would it change what you believe about how it was made? *(H11)*
 
 ## Part 5: Card sort (5 min)
 Read out these tasks one at a time. For each, ask: **"Would you want the assistant to do this, or should it be off-limits? Why?"**
@@ -67,11 +78,11 @@ Read out these tasks one at a time. For each, ask: **"Would you want the assista
 Then ask: **"How would you group these?"** Note their own labels and compare them with Engineering / Arranging / Producing (H7).
 
 ## Part 6: Money and wrap-up (4 min)
-17. What do you currently spend on music software or services each month or year?
-18. If this did what you'd want, what would it be worth? Compare it to what they already pay for.
-19. What's the one thing it would have to do brilliantly for you to keep using it?
-20. What did I not ask that I should have?
-21. *(H8)* By the way, the working name is "George Martin". What does that make you think of?
+23. What do you currently spend on music software or services each month or year?
+24. If this did what you'd want, what would it be worth? Compare it to what they already pay for.
+25. What's the one thing it would have to do brilliantly for you to keep using it?
+26. What did I not ask that I should have?
+27. *(H8)* By the way, the working name is "George Martin". What does that make you think of?
 
 ## After each interview
 Write five bullets at the top of the transcript:

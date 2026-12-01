@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>George Martin: the talk</title>
+  <meta name="description" content="George Martin, an agentic producer and engineer for Ableton Live that never writes your parts. 20 slides, 15 seconds each.">
+  <link rel="stylesheet" href="../vendor/reveal.js-5.1.0/reset.css">
+  <link rel="stylesheet" href="../vendor/reveal.js-5.1.0/reveal.css">
+  <link rel="stylesheet" href="talk.css">
+</head>
+<body>
+
+<!-- Line drawings of studio gear, used as contact-sheet frames. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fader" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><line x1="50" y1="12" x2="50" y2="88"/><path d="M24 20h8M24 35h8M24 50h8M24 65h8M24 80h8M68 20h8M68 35h8M68 50h8M68 65h8M68 80h8" stroke-width="2.5"/></g><rect x="34" y="38" width="32" height="14" fill="currentColor"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 100 100"><path d="M6 50H16L20 30L26 72L32 16L38 84L44 36L50 64L56 24L62 76L68 40L74 58L80 46L84 50H94" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-vu" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 70A40 40 0 0 1 88 70"/><path d="M22 50l6 4M35 38l3 5M50 32v6M65 38l-3 5M78 50l-6 4" stroke-width="2.5"/><line x1="50" y1="78" x2="70" y2="38"/></g><circle cx="50" cy="78" r="5" fill="currentColor"/></symbol>
+    <symbol id="i-reel" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="6"/><circle cx="50" cy="27" r="9"/><circle cx="70" cy="61.5" r="9"/><circle cx="30" cy="61.5" r="9"/></g></symbol>
+    <symbol id="i-roll" viewBox="0 0 100 100"><g fill="currentColor"><rect x="8" y="22" width="22" height="8"/><rect x="34" y="38" width="14" height="8"/><rect x="52" y="22" width="20" height="8"/><rect x="14" y="54" width="30" height="8"/><rect x="56" y="68" width="12" height="8"/><rect x="74" y="46" width="18" height="8"/></g><path d="M8 86H92" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 100 100"><rect x="12" y="26" width="76" height="48" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><path d="M50 36Q53 47 64 50Q53 53 50 64Q47 53 36 50Q47 47 50 36Z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="38" y="10" width="24" height="42" rx="12"/><path d="M28 40a22 22 0 0 0 44 0"/><line x1="50" y1="62" x2="50" y2="82"/><line x1="36" y1="86" x2="64" y2="86"/></g></symbol>
+    <symbol id="i-phones" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 62V50a30 30 0 0 1 60 0V62"/><rect x="13" y="58" width="15" height="26" rx="4"/><rect x="72" y="58" width="15" height="26" rx="4"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1 -->
+    <section class="gm-dark" data-background-color="#111111" data-state="gm-dark-on" data-footer="false">
+      <div class="gm-frame gm-frame--center">
+        <div class="gm-sheet" style="--cols:8; margin-bottom:44px">
+          <figure><div class="gm-tile"><svg><use href="#i-mic"/></svg></div><figcaption>1</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-wave"/></svg></div><figcaption>1A</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-fader"/></svg></div><figcaption>2</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-vu"/></svg></div><figcaption>2A</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-ghost"/></svg></div><figcaption>3</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-roll"/></svg></div><figcaption>3A</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-reel"/></svg></div><figcaption>4</figcaption></figure>
+          <figure><div class="gm-tile"><svg><use href="#i-phones"/></svg></div><figcaption>4A</figcaption></figure>
+        </div>
+        <span class="gm-label">A talk in 20 frames</span>
+        <h1>george martin</h1>
+        <p class="gm-big" style="max-width:22em">An agentic producer and engineer for Ableton Live. It never writes your parts.</p>
+        <p class="gm-muted gm-small" style="margin:0.4em 0 0">Jam &middot; jcoombes.github.io/george-martin</p>
+      </div>
+      <aside class="notes">Hi, I'm Jam. This is George Martin: an AI producer and engineer that lives inside Ableton Live. It can do almost anything a recording engineer could do for you. The one thing it will never do is write your parts.</aside>
+    </section>
+
+    <!-- 2 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">The problem</span>
+        <h2>You wrote it. You played it.<br>It still sounds like a demo.</h2>
+        <div class="gm-cols" style="--cols:4; margin-top:0.8em">
+          <div class="gm-card"><h3>Thin</h3><p>The DI guitar has no body</p></div>
+          <div class="gm-card"><h3>Muddy</h3><p>Everything piles up in the low mids</p></div>
+          <div class="gm-card"><h3>Which knob?</h3><p>Thirty tutorials, none remembered</p></div>
+          <div class="gm-card"><h3>Lost it</h3><p>By the time it sounds right, the spark has gone</p></div>
+        </div>
+      </div>
+      <aside class="notes">The person I'm building for is a guitarist-songwriter. They can write and play. What they can't do is make it sound like a record. The guitar's thin, the mix is muddy, they don't know which knob, and by the time it's fixed the spark has gone.</aside>
+    </section>
+
+    <!-- 3 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">What AI offers them today</span>
+        <h2>Most AI music help means writing it for you</h2>
+        <div class="gm-cols" style="--cols:3; margin-top:0.6em">
+          <div class="gm-card"><h3>New AI DAWs</h3><p>Suno Studio, Moises AI Studio and Splice Create all generate parts or stems</p></div>
+          <div class="gm-card"><h3>Big DAWs</h3><p>Logic's Session Players write drums, bass and keys alongside its new assistant</p></div>
+          <div class="gm-card"><h3>Ableton add-ons</h3><p>Every shipping add-on we found writes MIDI for you</p></div>
+        </div>
+        <p class="gm-big" style="margin-top:1.1em">That's the wrong help for someone whose whole point is that <em>they</em> played it.</p>
+      </div>
+      <aside class="notes">And the AI tools on offer mostly want to write the music for you. Suno, Moises, Splice, Logic's Session Players, and every Ableton add-on I could find that ships today: they generate parts. For a player who's proud of playing, that's exactly the wrong help.</aside>
+    </section>
+
+    <!-- 4 -->
+    <section class="gm-dark" data-background-color="#111111" data-state="gm-dark-on">
+      <div class="gm-frame gm-frame--center">
+        <span class="gm-label">The rule</span>
+        <h1 style="font-size:2.1em; max-width:15em">If you could ask a recording engineer to do it, George Martin can.</h1>
+        <p class="gm-big gm-muted" style="max-width:24em">If you'd have to credit them as a writer, it can't.</p>
+      </div>
+      <aside class="notes">So there's one rule. If you could ask a recording engineer to do it, George Martin can. Tone, mix, timing, comping, tuning. If you'd have to credit them as a writer, it can't. The signal chain is the agent's. The performance stays yours.</aside>
+    </section>
+
+    <!-- 5 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Where the line falls</span>
+        <div class="gm-cols" style="--cols:3; gap:0 40px">
+          <div><h3>Yes &middot; Engineering</h3>
+            <ul class="gm-list"><li>Make my guitar crunchier</li><li>Fix the mud</li><li>Tighten my rhythm take</li><li>Comp the best bits of three takes</li><li>Tune one flat note</li><li>Punch me in at verse 2</li></ul></div>
+          <div><h3>Off by default &middot; Arranging</h3>
+            <ul class="gm-list"><li>Try variations of <em>my</em> riff</li><li>Reorder <em>my</em> sections</li><li>Double <em>my</em> melody on another instrument</li></ul></div>
+          <div><h3 class="gm-red">Never</h3>
+            <ul class="gm-list"><li>Write a bassline</li><li>Add drums</li><li>Continue my melody</li><li>Write a new chorus</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">Here's where the line falls. Crunchier tone, fixing mud, tightening, comping, tuning, punching in: yes. Reworking your own material is off by default; you can switch it on. Writing a bassline, adding drums, continuing your melody: never. That's a different product.</aside>
+    </section>
+
+    <!-- 6 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">How it feels &middot; mock-up</span>
+        <h2>You ask in plain words</h2>
+        <div class="gm-cols" style="--cols:3; margin-top:0.4em">
+          <div class="gm-card"><p class="gm-tag">&ldquo;it's muddy&rdquo;</p><p>EQ Eight on Gtr DI: cut 3&nbsp;dB at 250&nbsp;Hz; high-pass the keys at 120&nbsp;Hz</p></div>
+          <div class="gm-card"><p class="gm-tag">&ldquo;tighten this take&rdquo;</p><p>Move strums 60% towards the grid; leave the pushes you play ahead of the beat</p></div>
+          <div class="gm-card"><p class="gm-tag">&ldquo;crunchier amp&rdquo;</p><p>Amp drive 0.42 &rarr; 0.61, bass down a touch to keep it tight</p></div>
+        </div>
+        <p class="gm-muted" style="margin-top:1em">Each answer is a proposal: a suggested version, with a one-line reason.</p>
+      </div>
+      <aside class="notes">You ask the way you'd talk to an engineer. "It's muddy." "Tighten this take." "Crunchier amp." Each answer comes back as a proposal: a concrete change, with a one-line reason, that you can hear before anything happens to your track.</aside>
+    </section>
+
+    <!-- 7 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Ghosts &middot; mock-up</span>
+        <div class="gm-cols" style="grid-template-columns: 1.25fr 1fr; gap:48px; align-items:start">
+          <div>
+            <div class="gm-session">
+              <div class="gm-slot">GTR DI &middot; VERSE (YOURS)
+                <svg viewBox="0 0 1000 80" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.35"><line x1="0" y1="0" x2="0" y2="80"/><line x1="125" y1="0" x2="125" y2="80"/><line x1="250" y1="0" x2="250" y2="80"/><line x1="375" y1="0" x2="375" y2="80"/><line x1="500" y1="0" x2="500" y2="80"/><line x1="625" y1="0" x2="625" y2="80"/><line x1="750" y1="0" x2="750" y2="80"/><line x1="875" y1="0" x2="875" y2="80"/></g><g fill="currentColor"><rect x="6" y="40" width="90" height="10"/><rect x="131" y="25" width="90" height="10"/><rect x="244" y="40" width="90" height="10"/><rect x="381" y="55" width="90" height="10"/><rect x="503" y="40" width="90" height="10"/><rect x="620" y="25" width="90" height="10"/><rect x="758" y="40" width="90" height="10"/><rect x="872" y="10" width="90" height="10"/></g></svg></div>
+              <div class="gm-slot gm-slot--ghost">&#x27E1; GTR DI &middot; VERSE (TIGHTENED)
+                <svg viewBox="0 0 1000 80" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.35"><line x1="0" y1="0" x2="0" y2="80"/><line x1="125" y1="0" x2="125" y2="80"/><line x1="250" y1="0" x2="250" y2="80"/><line x1="375" y1="0" x2="375" y2="80"/><line x1="500" y1="0" x2="500" y2="80"/><line x1="625" y1="0" x2="625" y2="80"/><line x1="750" y1="0" x2="750" y2="80"/><line x1="875" y1="0" x2="875" y2="80"/></g><g fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 5"><rect x="2" y="40" width="90" height="10"/><rect x="127" y="25" width="90" height="10"/><rect x="248" y="40" width="90" height="10"/><rect x="377" y="55" width="90" height="10"/><rect x="501" y="40" width="90" height="10"/><rect x="623" y="25" width="90" height="10"/><rect x="753" y="40" width="90" height="10"/><rect x="874" y="10" width="90" height="10"/></g></svg></div>
+            </div>
+            <div class="gm-keys"><span>A</span><span>B</span><span class="gm-keys-primary">Keep bars 1&ndash;2</span><span>Accept all</span><span>Reject</span></div>
+          </div>
+          <div>
+            <h2 style="font-size:1.25em">The suggestion appears next to yours, never on top of it</h2>
+            <p class="gm-small">A <strong>ghost</strong> (marked &#x27E1;) is a disposable copy in the slot below. Flip A/B, keep the bars you like, bin the rest.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">The suggestion turns up as a ghost: a copy in the slot below yours, marked with this little star. Your take is untouched. You flip between A and B, keep the bars you like, say bars one and two, and bin the rest.</aside>
+    </section>
+
+    <!-- 8 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Review, not undo</span>
+        <div class="gm-cols" style="--cols:2; gap:40px">
+          <div class="gm-card" style="font-size:0.82em"><h3>Most agents: act, then undo</h3>
+            <ul><li>The change lands on your track</li><li>You hunt for what moved</li><li>Undo is all or nothing</li></ul></div>
+          <div class="gm-card gm-ghost" style="font-size:0.82em"><h3>George Martin: propose, then accept</h3>
+            <ul><li>Nothing lands until you say so</li><li>Hear both, side by side</li><li>Keep part of it; every accept is a version you can go back to</li></ul></div>
+        </div>
+        <p class="gm-big" style="margin-top:1em">An engineer plays you the options. They don't just change your record.</p>
+      </div>
+      <aside class="notes">That's the big difference from other agents. Most act first and let you undo. You hunt for what changed, and undo is all or nothing. Here nothing lands until you accept, you can keep part of it, and every accept is a version you can go back to.</aside>
+    </section>
+
+    <!-- 9 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Hire the crew one role at a time</span>
+        <h2>Three groups, each with an off switch</h2>
+        <div class="gm-cols" style="--cols:3; margin-top:0.4em">
+          <div class="gm-card"><h3 class="gm-on">Engineering</h3><p>Tone, signal chain, gain, quantise, humanise, comp, tune, punch-ins</p></div>
+          <div class="gm-card gm-ghost"><h3 class="gm-off">Arranging</h3><p>Variations of your parts; cut, repeat or reorder your sections</p></div>
+          <div class="gm-card"><h3 class="gm-on">Producing</h3><p>Diagnose &ldquo;it sounds thin&rdquo;, compare against a reference, suggest taste notes</p></div>
+        </div>
+        <p class="gm-muted" style="margin-top:1em">Each toggle is recorded with every change, so the credits can say which roles were helped.</p>
+      </div>
+      <aside class="notes">Features come in three groups, like hiring a session crew one role at a time. Engineering and Producing are on. Arranging is off unless you want it. Whatever's switched on is recorded with every change, which matters in a minute.</aside>
+    </section>
+
+    <!-- 10 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">How it's built</span>
+        <h2>A local core, thin adapters, and a model that never makes sound</h2>
+        <div class="gm-flow" style="margin-top:0.6em">
+          <div class="gm-card"><h3>Ableton Live</h3><p class="gm-small" style="margin:0">AbletonOSC &middot; a Max for Live MIDI Tool &middot; an analyser &middot; a panel &middot; or the command line</p></div>
+          <div class="gm-arrow">OSC + JSON<br>localhost</div>
+          <div class="gm-card gm-card--fill"><h3>The core</h3><p class="gm-small" style="margin:0">Proposals, ghosts, versions, the authorship guard, taste, the provenance log</p></div>
+          <div class="gm-arrow">plans<br>edits</div>
+          <div class="gm-card"><h3>Claude</h3><p class="gm-small" style="margin:0">Sees notes and numbers, never your audio. Returns edits, not sound</p></div>
+        </div>
+        <p class="gm-muted gm-small" style="margin-top:1.2em">Python, open source, and on your machine. The spec is public: github.com/jcoombes/george-martin</p>
+      </div>
+      <aside class="notes">Under the hood: one small program on your machine, talking to Live through thin adapters. It sends Claude notes and numbers, never your audio, and gets back edits, not sound. The sound is always your playing and Live's own devices.</aside>
+    </section>
+
+    <!-- 11 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">The guard</span>
+        <div class="gm-cols" style="grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center">
+<pre class="gm-code">$ gm request "add a bassline under the chorus"
+
+<span class="r">&#x2717; generative_request</span>
+<span class="m">  George Martin works on what you played.
+  New parts are a different product.</span></pre>
+          <div>
+            <h2 style="font-size:1.3em">Enforced in code, not in a prompt</h2>
+            <p class="gm-small">Every note the model proposes must come from your own material. A proposal that adds notes from nowhere is rejected before you ever hear it.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">And the rule isn't a polite request in a prompt. It's a check in code. Every note the model proposes has to come from your own material. Ask for a bassline and it's refused before anything reaches your session.</aside>
+    </section>
+
+    <!-- 12 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Taste</span>
+        <div class="gm-cols" style="grid-template-columns: 1fr 1.1fr; gap:48px; align-items:center">
+          <div>
+            <h2 style="font-size:1.3em">It learns how you like it, and asks before it writes it down</h2>
+            <p class="gm-small">What you accept, reject and fix afterwards becomes suggested lines in a plain text file. You approve every one.</p>
+          </div>
+<pre class="gm-code gm-paper"><span class="m"># taste.md</span>
+
+## Timing
+- Keep guitar pushes ahead of the beat;
+  don't quantise strums past 50%
+
+## Tone
+- Crunch from the amp, not a pedal
+- Never brighten the vocal above 8 kHz</pre>
+        </div>
+      </div>
+      <aside class="notes">Over time it learns your taste. What you accept, reject, and fix afterwards turns into suggested notes in a plain text file. "Keep my pushes ahead of the beat." But it never writes one down without asking you first.</aside>
+    </section>
+
+    <!-- 13 -->
+    <section class="gm-dark" data-background-color="#111111" data-state="gm-dark-on">
+      <div class="gm-frame gm-frame--center">
+        <span class="gm-label">The second half of the talk</span>
+        <h1 style="font-size:2.2em; max-width:14em">&ldquo;Did you actually make this?&rdquo;</h1>
+        <p class="gm-big gm-muted" style="max-width:24em">Players are being asked. Bands argue about it. Teachers have to sign it off.</p>
+      </div>
+      <aside class="notes">Now the second half. "Did you actually make this?" Players get asked it online. Bands row about it. Music teachers have to sign coursework off as the student's own. So the record of what happened matters as much as the help.</aside>
+    </section>
+
+    <!-- 14 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Provenance</span>
+        <div class="gm-cols" style="grid-template-columns: 1fr 1.15fr; gap:48px; align-items:center">
+          <div>
+            <h2 style="font-size:1.3em">Every change is logged as a diff against what you played</h2>
+            <p class="gm-small">Each entry points back to the human take it came from, and to the entry before it, so the log can't be quietly edited.</p>
+          </div>
+<pre class="gm-code">{ "group": "engineering",
+  "feature": "humanise",
+  "targets": ["Gtr DI"],
+  "diff": { "moved": 3, "added": 0 },
+  "human_source": ["a41c09e2..."],
+  "prev": "4c6e8a0b..." }</pre>
+        </div>
+      </div>
+      <aside class="notes">So every accepted change is logged as a diff against what you played. Three notes moved, none added. Each entry points back to the take it came from, and to the entry before it, so nobody can quietly edit the history.</aside>
+    </section>
+
+    <!-- 15 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">The credits sheet</span>
+        <div class="gm-card" style="font-size:0.9em; max-width:30em; margin-top:0.2em">
+          <h3>Track 3 &middot; &ldquo;Northern Line&rdquo;</h3>
+          <ul class="gm-list" style="font-size:0.9em">
+            <li><strong>Performance:</strong> human, every note</li>
+            <li><strong>Engineering (assisted):</strong> 12 changes: humanise, EQ, amp</li>
+            <li><strong>Arranging:</strong> off</li>
+            <li><strong>Producing:</strong> 3 suggestions accepted</li>
+          </ul>
+        </div>
+        <p class="gm-big" style="margin-top:0.9em">Something you can show a bandmate, a label or an exam board.</p>
+      </div>
+      <aside class="notes">From the log, you get a credits sheet for each track. Performance: human, every note. Engineering: assisted, twelve changes. Arranging: off. It's something you can show a bandmate, a label, or an exam board.</aside>
+    </section>
+
+    <!-- 16 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Signed</span>
+        <div class="gm-cols" style="grid-template-columns: 1.2fr 1fr; gap:48px; align-items:start">
+          <ol class="gm-ladder">
+            <li><span><strong>Chained log</strong>: edits show</span></li>
+            <li><span><strong>Device key</strong>: signed by the same install</span></li>
+            <li><span><strong>Timestamp</strong>: existed at that time</span></li>
+            <li><span><strong>Countersigned</strong>: a third party served the model calls</span></li>
+            <li><span><strong>Content Credentials</strong> (C2PA) in the exported file</span></li>
+          </ol>
+          <div class="gm-card gm-ghost">
+            <h3 class="gm-red">What it can't prove</h3>
+            <p>That a human played anything. It proves what the assistant did, and that it never wrote a part.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Then it's signed, in layers: a chained log, a key on your machine, a timestamp, a countersignature, and standard Content Credentials in the exported file. And I want to be honest: it can't prove a human played. It proves what the assistant did, and didn't do.</aside>
+    </section>
+
+    <!-- 17 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Reading other people's labels</span>
+        <h2>Suno marks its downloads as AI-generated. George Martin reads the mark.</h2>
+        <div class="gm-card" style="font-size:0.82em; max-width:30em; margin-top:0.3em">
+          <p class="gm-tag" style="margin-bottom:0.4em">Credits sheet</p>
+          <p style="margin:0"><strong>Performance:</strong> human, except &ldquo;Pad&rdquo; (Suno, per its Content Credentials)</p>
+        </div>
+        <p class="gm-muted" style="margin-top:1em">It flags AI material it can detect. It never claims there's none: stripped files go unnoticed.</p>
+      </div>
+      <aside class="notes">It also reads other people's labels. Suno stamps its downloads as AI-generated using the same standard. Drop a Suno stem in and the credits sheet says so. It flags what it can detect. It never claims there's nothing to find.</aside>
+    </section>
+
+    <!-- 18 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">The landscape, December 2026</span>
+        <div class="gm-quad">
+          <span></span><span class="gm-axis">Writes parts for you</span><span class="gm-axis">Works on what you played</span>
+          <span class="gm-axis gm-axis--row">Its own DAW</span>
+          <div class="gm-cell">Suno Studio &middot; Moises AI Studio &middot; Splice Create &middot; Veena</div>
+          <div class="gm-cell">Musio Studio: the closest in spirit, but you move into its DAW, and its agent acts, then you undo</div>
+          <span class="gm-axis gm-axis--row">Inside your DAW</span>
+          <div class="gm-cell">Logic Session Players &middot; LIA &middot; Producer Pal &middot; most Ableton MCPs</div>
+          <div class="gm-cell gm-cell--us">FL Studio Gopher &middot; iZotope Neutron &middot; Melosurf (prototype) &middot; <strong>George Martin</strong>: review before it lands, a guard in code, a signed record</div>
+        </div>
+      </div>
+      <aside class="notes">Here's the landscape. Most tools write parts for you. Musio is closest in spirit, but you move into their DAW, and their agent acts first. Inside Ableton, nobody else combines review before it lands, a guard in code, and a signed record.</aside>
+    </section>
+
+    <!-- 19 -->
+    <section>
+      <div class="gm-frame">
+        <span class="gm-label">Open source, plus a signature you can trust</span>
+        <div class="gm-cols" style="--cols:2; gap:40px">
+          <div class="gm-card"><h3>Free, for anyone</h3><ul><li>The core and Ableton adapters</li><li>The guard, so anyone can read it</li><li>Bring your own model key</li></ul></div>
+          <div class="gm-card gm-card--fill"><h3>Paid, if it earns it</h3><ul><li>Hosted model access, priced by use</li><li>Countersigned credits</li><li>School licences with coursework mode</li></ul></div>
+        </div>
+        <p class="gm-big" style="margin-top:0.9em">Code is cheap to clone now. A signature people trust isn't.</p>
+      </div>
+      <aside class="notes">The plan is open source. The code is free, including the guard, because a promise you can read beats one you can't. What might be paid: hosted model access, countersigned credits, and school licences. Code is cheap to clone now. Trust isn't.</aside>
+    </section>
+
+    <!-- 20 -->
+    <section class="gm-dark" data-background-color="#111111" data-state="gm-dark-on">
+      <div class="gm-frame gm-frame--center">
+        <span class="gm-label">Where it's at</span>
+        <div class="gm-strip" style="color:var(--paper); margin-bottom:40px">
+          <div class="gm-next" style="background:var(--paper); color:var(--ink); border-color:var(--paper)"><b>M1 &middot; next</b>Ghost loop: ask, hear, accept</div>
+          <div style="border-color:var(--paper)"><b>M2</b>Inside the piano roll</div>
+          <div style="border-color:var(--paper)"><b>M3</b>Signal chain: &ldquo;it's muddy&rdquo;</div>
+          <div style="border-color:var(--paper)"><b>M4</b>Taste, credits, signing</div>
+          <div style="border-color:var(--paper)"><b>M5</b>Recording, comping, tuning</div>
+          <div style="border-color:var(--paper)"><b>M6</b>Ears: compare to a reference</div>
+        </div>
+        <h1 style="font-size:2.1em">You're still the composer.</h1>
+        <p class="gm-muted" style="max-width:30em">The spec is written; the build starts now. If you play your own parts, teach music or mix for a living, I'd love to interview you. github.com/jcoombes/george-martin</p>
+      </div>
+      <aside class="notes">Where it's at: the spec is written, and the first milestone, the ghost loop, is next. If you play your own parts, teach music, or mix for a living, I'd love to interview you. Because the point of all this is simple: you're still the composer. Thank you.</aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="../vendor/reveal.js-5.1.0/reveal.js"></script>
+<script src="../vendor/reveal.js-5.1.0/plugin/notes/notes.js"></script>
+<script>
+  var DECK_LABEL = 'george martin · jcoombes.github.io/george-martin';
+  document.querySelectorAll('.reveal .slides > section').forEach(function (s) {
+    if (s.dataset.footer === 'false') return;
+    var p = document.createElement('p');
+    p.className = 'gm-footer';
+    p.textContent = DECK_LABEL;
+    (s.querySelector('.gm-frame') || s).appendChild(p);
+  });
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    controlsLayout: 'edges',
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'none',
+    // Ignite format: 20 slides, 15 seconds each, 5 minutes in total.
+    autoSlide: 15000,
+    autoSlideStoppable: true,
+    loop: false,
+    pdfSeparateFragments: false,
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>

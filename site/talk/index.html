@@ -17,15 +17,12 @@
 
     <!-- 1 -->
     <section data-footer="false">
-      <div class="gm-frame">
-        <div class="gm-title">
-          <div>
-            <span class="gm-label">A talk in 20 clips</span>
-            <h1>George Martin</h1>
-            <p class="gm-big" style="max-width:12em">An agentic producer and engineer for Ableton Live. It never writes your parts.</p>
-            <p class="gm-muted gm-small" style="margin:1.2em 0 0">Jam &middot; jcoombes.github.io/george-martin</p>
-          </div>
-          <div class="gm-grid" aria-hidden="true"><div class="gm-track">Vox</div><div class="gm-track">Gtr DI</div><div class="gm-track">Keys</div><div class="gm-track">Drums</div><div class="gm-clip c-salmon">Verse vox</div><div class="gm-clip c-orange">Verse riff</div><div class="gm-clip c-sky">Verse chords</div><div class="gm-clip c-mint">Verse beat</div><div class="gm-empty"></div><div class="gm-clip--ghost">&#x27E1; Verse riff (tight)</div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-clip c-salmon">Chorus vox</div><div class="gm-clip c-orange">Chorus strum</div><div class="gm-clip c-lavender">Pad</div><div class="gm-clip c-mint">Chorus beat</div><div class="gm-clip c-pink">Take 2</div><div class="gm-clip c-yellow">Solo</div><div class="gm-empty"></div><div class="gm-clip c-mint">Fill</div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-empty"></div></div>
+      <div class="gm-split">
+        <div class="gm-half gm-half--slot"><div class="gm-grid" aria-hidden="true"><div class="gm-track">Vox</div><div class="gm-track">Gtr DI</div><div class="gm-track">Keys</div><div class="gm-track">Drums</div><div class="gm-clip c-salmon">Verse vox</div><div class="gm-clip c-orange">Verse riff</div><div class="gm-clip c-sky">Verse chords</div><div class="gm-clip c-mint">Verse beat</div><div class="gm-empty"></div><div class="gm-clip--ghost">&#x27E1; Verse riff (tight)</div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-clip c-salmon">Chorus vox</div><div class="gm-clip c-orange">Chorus strum</div><div class="gm-clip c-lavender">Pad</div><div class="gm-clip c-mint">Chorus beat</div><div class="gm-clip c-pink">Take 2</div><div class="gm-clip c-yellow">Solo</div><div class="gm-empty"></div><div class="gm-clip c-mint">Fill</div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-empty"></div><div class="gm-empty"></div></div></div>
+        <div class="gm-half c-salmon">
+          <h1>George Martin</h1>
+          <p class="gm-big">An agentic producer and engineer for Ableton&nbsp;Live. It never writes your parts.</p>
+          <p class="gm-small" style="margin-top:0.8em">Jam &middot; <a class="gm-go" href="https://github.com/jcoombes/george-martin">Read the spec</a></p>
         </div>
       </div>
       <aside class="notes">Hi, I'm Jam. This is George Martin: an AI producer and engineer that lives inside Ableton Live. It can do almost anything a recording engineer could do for you. The one thing it will never do is write your parts.</aside>
@@ -62,11 +59,18 @@
     </section>
 
     <!-- 4 -->
-    <section class="gm-block" data-background-color="#ff9f8e">
-      <div class="gm-frame gm-frame--center">
-        <span class="gm-label">The rule</span>
-        <h1 style="font-size:3em; max-width:13em">If you could ask a recording engineer to do it, George Martin can.</h1>
-        <p class="gm-big gm-muted" style="max-width:24em">If you'd have to credit them as a writer, it can't.</p>
+    <section>
+      <div class="gm-split">
+        <div class="gm-half c-lime">
+          <p class="gm-kicker">Can</p>
+          <h2>If you could ask a recording engineer to do it, George Martin can.</h2>
+        </div>
+        <div class="gm-half">
+          <div class="gm-ghostbox">
+            <p class="gm-kicker">Can't</p>
+            <h2>If you'd have to credit them as a writer, it can't.</h2>
+          </div>
+        </div>
       </div>
       <aside class="notes">So there's one rule. If you could ask a recording engineer to do it, George Martin can. Tone, mix, timing, comping, tuning. If you'd have to credit them as a writer, it can't. The signal chain is the agent's. The performance stays yours.</aside>
     </section>
@@ -167,7 +171,7 @@
           <div class="gm-arrow">plans<br>edits</div>
           <div class="gm-card"><h3>Claude</h3><p class="gm-small" style="margin:0">Sees notes and numbers, never your audio. Returns edits, not sound</p></div>
         </div>
-        <p class="gm-muted gm-small" style="margin-top:1.2em">Python, open source, and on your machine. The spec is public: github.com/jcoombes/george-martin</p>
+        <p class="gm-muted gm-small" style="margin-top:1.2em">Python, open source, and on your machine. <a class="gm-go" href="https://github.com/jcoombes/george-martin">Read the spec</a></p>
       </div>
       <aside class="notes">Under the hood: one small program on your machine, talking to Live through thin adapters. It sends Claude notes and numbers, never your audio, and gets back edits, not sound. The sound is always your playing and Live's own devices.</aside>
     </section>
@@ -215,11 +219,18 @@
     </section>
 
     <!-- 13 -->
-    <section class="gm-block" data-background-color="#c6b8f6">
-      <div class="gm-frame gm-frame--center">
-        <span class="gm-label">The second half of the talk</span>
-        <h1 style="font-size:3.3em; max-width:14em">&ldquo;Did you actually make this?&rdquo;</h1>
-        <p class="gm-big gm-muted" style="max-width:24em">Players are being asked. Bands argue about it. Teachers have to sign it off.</p>
+    <section>
+      <div class="gm-split">
+        <div class="gm-half c-lavender">
+          <h1 style="font-size:2.9em">&ldquo;Did you actually make this?&rdquo;</h1>
+        </div>
+        <div class="gm-half" style="align-items:stretch; text-align:left">
+          <div class="gm-cols" style="--cols:1; gap:12px">
+            <div class="gm-card c-pink"><h3>Players</h3><p>get asked it under every upload</p></div>
+            <div class="gm-card c-orange"><h3>Bands</h3><p>row about whose part got changed</p></div>
+            <div class="gm-card c-aqua"><h3>Teachers</h3><p>have to sign coursework off as the student's own</p></div>
+          </div>
+        </div>
       </div>
       <aside class="notes">Now the second half. "Did you actually make this?" Players get asked it online. Bands row about it. Music teachers have to sign coursework off as the student's own. So the record of what happened matters as much as the help.</aside>
     </section>
@@ -328,19 +339,24 @@
     </section>
 
     <!-- 20 -->
-    <section class="gm-block" data-background-color="#cdeb7a">
-      <div class="gm-frame gm-frame--center">
-        <span class="gm-label">Where it's at</span>
-        <div class="gm-strip" style="margin-bottom:40px">
-          <div class="gm-next"><b>M1 &middot; next</b>Ghost loop: ask, hear, accept</div>
-          <div><b>M2</b>Inside the piano roll</div>
-          <div><b>M3</b>Signal chain: &ldquo;it's muddy&rdquo;</div>
-          <div><b>M4</b>Taste, credits, signing</div>
-          <div><b>M5</b>Recording, comping, tuning</div>
-          <div><b>M6</b>Ears: compare to a reference</div>
+    <section>
+      <div class="gm-split">
+        <div class="gm-half c-lime">
+          <h1 style="font-size:2.9em">You're still the composer.</h1>
+          <p>If you play your own parts, teach music or mix for a living, I'd love to interview you.</p>
+          <p><a class="gm-go" href="https://github.com/jcoombes/george-martin">github.com/jcoombes/george-martin</a></p>
         </div>
-        <h1 style="font-size:3em">You're still the composer.</h1>
-        <p class="gm-muted" style="max-width:30em">The spec is written; the build starts now. If you play your own parts, teach music or mix for a living, I'd love to interview you. github.com/jcoombes/george-martin</p>
+        <div class="gm-half" style="align-items:stretch; text-align:left">
+          <p class="gm-kicker" style="text-align:left">Where it's at: the spec is written, the build starts now</p>
+          <div class="gm-roadmap">
+            <div class="gm-next"><b>M1 &middot; next</b>Ghost loop: ask, hear, accept</div>
+            <div class="c-sky"><b>M2</b>Inside the piano roll</div>
+            <div class="c-orange"><b>M3</b>Signal chain: &ldquo;it's muddy&rdquo;</div>
+            <div class="c-mint"><b>M4</b>Taste, credits, signing</div>
+            <div class="c-pink"><b>M5</b>Recording, comping, tuning</div>
+            <div class="c-yellow"><b>M6</b>Ears: compare to a reference</div>
+          </div>
+        </div>
       </div>
       <aside class="notes">Where it's at: the spec is written, and the first milestone, the ghost loop, is next. If you play your own parts, teach music, or mix for a living, I'd love to interview you. Because the point of all this is simple: you're still the composer. Thank you.</aside>
     </section>

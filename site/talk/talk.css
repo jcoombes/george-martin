@@ -1,11 +1,10 @@
 /* George Martin reveal.js theme: "Session View".
-   Off-white stock, block pastel colours like clips in a Live set, a thin
-   high-contrast serif (Instrument Serif) for headlines and a geometric sans
-   (Jost) for everything else. Cards are clips: solid pastel blocks with no
-   border. Ghost proposals are dashed outlines marked ⟡. Section slides are
-   full-bleed pastel blocks. */
+   Ableton-adjacent: a geometric sans (Jost, a free Futura-like face) at regular
+   weight for headlines, sentence case throughout, flat pastel blocks like clips
+   in a Live set, split-block title and section slides, and blue underlined
+   links ending in ›. Ghost proposals are dashed outlines marked ⟡. */
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Jost:ital,wght@0,400;0,500;1,400&display=swap");
 
 :root {
   --paper: #f5f4ef;
@@ -25,7 +24,7 @@
   --c-lavender: #c6b8f6;
   --c-pink: #f6aed6;
 
-  --font-serif: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+  --link: #0000ee;
   --font-sans: "Jost", Futura, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", Monaco, monospace;
 }
@@ -34,9 +33,9 @@
   --r-background-color: var(--paper);
   --r-main-font: var(--font-sans);
   --r-main-color: var(--ink);
-  --r-heading-font: var(--font-serif);
+  --r-heading-font: var(--font-sans);
   --r-heading-color: var(--ink);
-  --r-link-color: var(--ink);
+  --r-link-color: var(--link);
   background: var(--paper);
 }
 
@@ -48,35 +47,43 @@
 /* Frame */
 .reveal .gm-frame { position: absolute; inset: 0; padding: 64px 84px 76px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
 
-/* Type: serif headlines, sans for everything else. */
-.reveal h1, .reveal h2 { font-family: var(--font-serif); font-weight: 400; color: inherit; text-transform: none; text-wrap: balance; letter-spacing: -0.01em; margin: 0 0 0.45em; }
-.reveal h1 { font-size: 3.6em; line-height: 0.95; }
-.reveal h2 { font-size: 2.1em; line-height: 1.02; }
-.reveal h3 { font-family: var(--font-sans); font-size: 0.66em; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; margin: 0 0 0.55em; }
+/* Type: one geometric sans, regular weight, sentence case. */
+.reveal h1, .reveal h2 { font-family: var(--font-sans); font-weight: 400; color: inherit; text-transform: none; text-wrap: balance; letter-spacing: -0.005em; margin: 0 0 0.45em; }
+.reveal h1 { font-size: 3.1em; line-height: 1.05; }
+.reveal h2 { font-size: 1.75em; line-height: 1.12; }
+.reveal h3 { font-family: var(--font-sans); font-size: 0.9em; font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: inherit; margin: 0 0 0.3em; }
 .reveal p { margin: 0 0 0.6em; max-width: 34em; }
-.reveal strong { font-weight: 600; }
+.reveal strong { font-weight: 500; }
 .reveal em { font-style: italic; }
-.reveal h1 em, .reveal h2 em, .reveal .gm-big em { font-family: var(--font-serif); font-style: italic; }
-.reveal a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.reveal a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.reveal a.gm-go::after { content: "\00a0\203a"; display: inline-block; text-decoration: none; }
 .reveal ul { margin: 0 0 0.6em 1em; padding: 0; }
 .reveal li { margin: 0.2em 0; }
 .reveal code { font-family: var(--font-mono); font-size: 0.85em; }
 .reveal .gm-muted { color: var(--ink-muted); }
 .reveal .gm-small { font-size: 0.68em; }
-.reveal .gm-big { font-family: var(--font-serif); font-size: 1.45em; line-height: 1.1; }
+.reveal .gm-big { font-size: 1.2em; line-height: 1.25; }
 
 /* Eyebrow: a small clip-launch label. */
-.reveal .gm-label { font-family: var(--font-sans); font-weight: 500; font-size: 0.5em; text-transform: uppercase; letter-spacing: 0.12em; display: flex; align-items: center; gap: 0.6em; margin: 0 0 1.2em; }
-.reveal .gm-label::before { content: ""; width: 0; height: 0; border-left: 0.75em solid var(--ink); border-top: 0.45em solid transparent; border-bottom: 0.45em solid transparent; }
+.reveal .gm-label { font-family: var(--font-sans); font-weight: 400; font-size: 0.56em; color: var(--ink-muted); display: block; margin: 0 0 0.9em; }
+.reveal .gm-kicker { font-size: 0.6em; color: var(--ink-muted); margin: 0 0 0.6em; }
 
 /* Footer and chrome */
 .reveal .gm-footer { position: absolute; left: 84px; bottom: 26px; margin: 0; font-family: var(--font-sans); font-size: 14px; letter-spacing: 0.06em; color: var(--ink-muted); }
 .reveal .slide-number { background: transparent; color: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; right: 84px; bottom: 26px; }
 .reveal .controls, .reveal .progress { color: var(--ink); }
 
-/* Full-bleed pastel section slides (background set per slide). */
-.reveal .gm-block .gm-muted, .reveal .gm-block .gm-footer { color: rgba(20, 20, 20, 0.7); }
-.reveal .gm-block h1 { font-size: 3.1em; }
+/* Split slides: two halves, one a flat pastel block with a centred headline. */
+.reveal .gm-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.reveal .gm-half { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 64px 64px 84px; box-sizing: border-box; }
+.reveal .gm-half p { max-width: 17em; }
+.reveal .gm-half--slot { background: #dedcd4; }
+.reveal .gm-ghostbox { border: 2px dashed var(--ink); padding: 40px 36px; }
+.reveal .gm-ghostbox h2, .reveal .gm-half h2 { margin: 0; }
+.reveal .gm-roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.58em; }
+.reveal .gm-roadmap div { padding: 14px 16px; border-radius: 3px; min-height: 84px; }
+.reveal .gm-roadmap b { display: block; font-weight: 500; margin-bottom: 4px; }
+.reveal .gm-roadmap .gm-next { background: var(--ink); color: var(--paper); }
 
 /* Layout helpers */
 .reveal .gm-cols { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 16px; }
@@ -115,12 +122,11 @@
 .reveal pre.gm-paper .m { color: var(--ink-muted); }
 
 /* Session View: the title slide's clip grid and the ghost slide's slots. */
-.reveal .gm-title { display: grid; grid-template-columns: 1fr 520px; gap: 56px; align-items: center; }
-.reveal .gm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 13px; font-weight: 500; }
+.reveal .gm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 13px; font-weight: 500; width: 100%; text-align: left; }
 .reveal .gm-grid > div { height: 44px; border-radius: 2px; padding: 0 10px; display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; }
 .reveal .gm-grid > div.gm-clip::before { content: ""; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; flex: none; }
-.reveal .gm-grid .gm-track { background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
-.reveal .gm-grid .gm-empty { background: var(--slot); }
+.reveal .gm-grid .gm-track { background: var(--ink); color: var(--paper); font-size: 13px; }
+.reveal .gm-grid .gm-empty { background: rgba(255, 255, 255, 0.45); }
 .reveal .gm-grid .gm-clip--ghost { border: 2px dashed var(--ink); background: transparent; }
 .reveal .gm-grid .gm-clip--ghost::before { display: none; }
 
@@ -140,7 +146,7 @@
 
 /* 2x2 map */
 .reveal .gm-quad { display: grid; grid-template-columns: 150px 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 8px; font-size: 0.66em; }
-.reveal .gm-quad .gm-axis { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78em; align-self: end; }
+.reveal .gm-quad .gm-axis { font-weight: 500; font-size: 0.95em; align-self: end; }
 .reveal .gm-quad .gm-axis--row { align-self: center; }
 .reveal .gm-quad .gm-cell { background: var(--slot); padding: 14px 18px; border-radius: 3px; }
 .reveal .gm-quad .gm-cell--us { background: var(--c-lime); }
@@ -154,9 +160,9 @@
 /* Signing ladder */
 .reveal .gm-ladder { list-style: none; margin: 0; padding: 0; counter-reset: rung; font-size: 0.74em; }
 .reveal .gm-ladder li { counter-increment: rung; display: grid; grid-template-columns: 52px 1fr; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-.reveal .gm-ladder li::before { content: counter(rung); font-family: var(--font-serif); font-size: 1.5em; line-height: 1; }
+.reveal .gm-ladder li::before { content: counter(rung); font-size: 1.3em; line-height: 1; }
 
-@media print { .reveal .gm-card, .reveal .gm-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { .reveal .gm-card, .reveal .gm-half { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .reveal .c-orange { background: var(--c-orange); }
 .reveal .c-sky { background: var(--c-sky); }
 .reveal .c-mint { background: var(--c-mint); }
